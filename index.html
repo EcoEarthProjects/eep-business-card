@@ -12,73 +12,149 @@
         }
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
         
+        :root {
+            /* OKLCH color palette - Interface-grade color system */
+            --bg: oklch(0.08 0.02 140);
+            --bg-elevated: oklch(0.11 0.02 140);
+            --border: oklch(0.25 0.04 140 / 0.4);
+            --border-strong: oklch(0.35 0.06 140 / 0.6);
+            
+            --fg: oklch(0.98 0.01 140);
+            --fg-muted: oklch(0.65 0.03 140);
+            --fg-subtle: oklch(0.45 0.02 140);
+            
+            --accent: oklch(0.65 0.18 145);
+            --accent-strong: oklch(0.55 0.2 145);
+            --accent-muted: oklch(0.65 0.18 145 / 0.12);
+            --accent-glow: oklch(0.65 0.18 145 / 0.25);
+            
+            --whatsapp: oklch(0.68 0.16 142);
+            --whatsapp-strong: oklch(0.58 0.18 142);
+            
+            --card-radius: 20px;
+            --transition-fast: 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-base: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+            --transition-slow: 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: oklch(0.98 0.01 140);
+                --bg-elevated: oklch(1 0 0);
+                --border: oklch(0.85 0.02 140);
+                --border-strong: oklch(0.75 0.03 140);
+                --fg: oklch(0.12 0.02 140);
+                --fg-muted: oklch(0.45 0.03 140);
+                --fg-subtle: oklch(0.6 0.02 140);
+                --accent: oklch(0.5 0.16 145);
+                --accent-strong: oklch(0.42 0.18 145);
+                --accent-muted: oklch(0.5 0.16 145 / 0.1);
+                --accent-glow: oklch(0.5 0.16 145 / 0.2);
+                --whatsapp: oklch(0.55 0.15 142);
+                --whatsapp-strong: oklch(0.48 0.17 142);
+            }
+        }
+        
+        @media (prefers-contrast: more) {
+            :root {
+                --border: oklch(0.4 0.05 140);
+                --border-strong: oklch(0.5 0.07 140);
+                --fg-muted: oklch(0.55 0.04 140);
+            }
+        }
+        
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        
         body {
             font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #0d1a12;
+            background: var(--bg);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 40px 20px;
             position: relative;
-            overflow: hidden;
+            color: var(--fg);
+            line-height: 1.5;
         }
         
+        /* Subtle atmospheric background - performs well, no heavy filters */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse 40% 30% at 10% 30%, rgba(74, 222, 128, 0.08) 0%, transparent 50%);
+                radial-gradient(ellipse 60% 40% at 50% -10%, var(--accent-glow) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 30% at 85% 100%, var(--accent-muted) 0%, transparent 50%),
+                radial-gradient(ellipse 30% 20% at 10% 20%, oklch(0.7 0.15 145 / 0.06) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
         
+        /* Fine grain texture - CSS only, no images */
         body::after {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: 
-                radial-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.025;
             pointer-events: none;
             z-index: 0;
         }
         
         .card {
-            background: linear-gradient(145deg, #111f16 0%, #0d1a12 100%);
-            border: 1px solid rgba(34, 197, 94, 0.15);
-            border-radius: 20px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
             box-shadow: 
-                0 0 0 1px rgba(34, 197, 94, 0.05),
-                0 25px 50px -12px rgba(0, 0, 0, 0.5),
-                0 0 100px -20px rgba(34, 197, 94, 0.1);
+                0 0 0 1px var(--border),
+                0 4px 24px -4px oklch(0 0 0 / 0.3),
+                0 20px 40px -12px oklch(0 0 0 / 0.25),
+                inset 0 1px 0 oklch(1 0 0 / 0.03);
             padding: 48px 40px;
             max-width: 420px;
             width: 100%;
             text-align: center;
             position: relative;
             z-index: 1;
+            /* Subtle entrance animation */
+            animation: cardEntrance 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
         }
         
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Top accent line - refined detail */
         .card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #22c55e, transparent);
-            border-radius: 0 0 3px 3px;
+            width: 72px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 0 0 2px 2px;
+            opacity: 0;
+            animation: lineReveal 400ms cubic-bezier(0.16, 1, 0.3, 1) 100ms forwards;
+        }
+        
+        @keyframes lineReveal {
+            from { width: 0; opacity: 0; }
+            to { width: 72px; opacity: 1; }
         }
         
         .logo {
@@ -87,35 +163,46 @@
             justify-content: center;
             gap: 14px;
             margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeSlideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
         }
         
         .logo-mark {
             width: 56px;
             height: 56px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 
-                0 4px 20px rgba(22, 163, 74, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+                0 2px 12px var(--accent-glow),
+                inset 0 1px 0 oklch(1 0 0 / 0.12),
+                inset 0 -1px 0 oklch(0 0 0 / 0.1);
             position: relative;
             overflow: hidden;
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        
+        .logo-mark:hover {
+            transform: scale(1.02) rotate(-1deg);
+            box-shadow: 
+                0 4px 20px var(--accent-glow),
+                inset 0 1px 0 oklch(1 0 0 / 0.15),
+                inset 0 -1px 0 oklch(0 0 0 / 0.1);
         }
         
         .logo-mark::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            background: linear-gradient(135deg, oklch(1 0 0 / 0.1) 0%, transparent 50%);
         }
         
         .logo-mark svg {
             width: 28px;
             height: 28px;
-            stroke: white;
+            stroke: var(--fg);
             stroke-width: 2.5;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -132,31 +219,36 @@
             font-family: 'Space Grotesk', sans-serif;
             font-size: 26px;
             font-weight: 700;
-            color: #f0fdf4;
+            color: var(--fg);
             letter-spacing: -0.5px;
             line-height: 1.1;
         }
         
         .logo-sub {
             font-size: 11px;
-            font-weight: 500;
-            color: #22c55e;
+            font-weight: 600;
+            color: var(--accent);
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.18em;
+            margin-top: 2px;
         }
         
         .tagline {
             font-size: 17px;
-            color: #86efac;
+            color: var(--fg-muted);
             margin-bottom: 36px;
             font-weight: 400;
             letter-spacing: 0.01em;
+            opacity: 0;
+            animation: fadeSlideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards;
         }
         
         .divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
             margin: 0 -40px 36px;
+            opacity: 0;
+            animation: fadeIn 400ms cubic-bezier(0.16, 1, 0.3, 1) 320ms forwards;
         }
         
         .services {
@@ -165,27 +257,49 @@
             gap: 10px;
             justify-content: center;
             margin-bottom: 36px;
+            opacity: 0;
+            animation: fadeSlideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) 380ms forwards;
         }
         
         .service {
-            background: rgba(34, 197, 94, 0.08);
-            border: 1px solid rgba(34, 197, 94, 0.15);
-            color: #bbf7d0;
+            background: var(--accent-muted);
+            border: 1px solid oklch(0.65 0.18 145 / 0.2);
+            color: var(--accent);
             padding: 10px 20px;
             border-radius: 100px;
             font-size: 13.5px;
             font-weight: 500;
             font-family: 'DM Sans', sans-serif;
-            transition: all 0.25s ease;
+            transition: all var(--transition-fast);
             cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, oklch(1 0 0 / 0.08), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
         }
         
         .service:hover {
-            background: rgba(34, 197, 94, 0.18);
-            border-color: rgba(34, 197, 94, 0.35);
-            color: #86efac;
+            background: oklch(0.65 0.18 145 / 0.18);
+            border-color: oklch(0.65 0.18 145 / 0.35);
+            color: var(--accent-strong);
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.15);
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+        
+        .service:hover::before {
+            opacity: 1;
+        }
+        
+        .service:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
         
         .contact-buttons {
@@ -194,6 +308,8 @@
             justify-content: center;
             margin-bottom: 28px;
             flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeSlideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) 440ms forwards;
         }
         
         .btn {
@@ -206,24 +322,16 @@
             font-weight: 600;
             font-family: 'DM Sans', sans-serif;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: all var(--transition-base);
             border: none;
             cursor: pointer;
             position: relative;
             overflow: hidden;
         }
         
-        .btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-            opacity: 0;
-            transition: opacity 0.25s;
-        }
-        
-        .btn:hover::before {
-            opacity: 1;
+        .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
         
         .btn svg {
@@ -232,6 +340,7 @@
             flex-shrink: 0;
             position: relative;
             z-index: 1;
+            transition: transform var(--transition-fast);
         }
         
         .btn span {
@@ -240,46 +349,72 @@
         }
         
         .btn-whatsapp {
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            color: white;
-            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            background: linear-gradient(135deg, var(--whatsapp) 0%, var(--whatsapp-strong) 100%);
+            color: var(--fg);
+            box-shadow: 0 4px 20px oklch(0.68 0.16 142 / 0.3);
         }
         
         .btn-whatsapp:hover {
-            background: linear-gradient(135deg, #1ebe5d 0%, #0d7a6b 100%);
+            background: linear-gradient(135deg, var(--whatsapp-strong) 0%, oklch(0.5 0.18 142) 100%);
             transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 10px 30px oklch(0.68 0.16 142 / 0.4);
         }
         
         .btn-whatsapp:active {
-            transform: translateY(-1px);
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        .btn-whatsapp:hover svg {
+            transform: scale(1.1);
         }
         
         .btn-call {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            color: #f0fdf4;
-            border: 1px solid rgba(34, 197, 94, 0.2);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: var(--bg);
+            color: var(--fg);
+            border: 1px solid var(--border-strong);
+            box-shadow: 0 4px 20px oklch(0 0 0 / 0.3);
         }
         
         .btn-call:hover {
-            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
-            border-color: rgba(34, 197, 94, 0.4);
+            background: var(--bg-elevated);
+            border-color: var(--accent);
             transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px oklch(0 0 0 / 0.4), 0 0 0 1px var(--accent);
+        }
+        
+        .btn-call:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        
+        .btn-call:hover svg {
+            stroke: var(--accent);
+            transform: scale(1.1);
         }
         
         .note {
             font-size: 14px;
-            color: #6b8e74;
-            line-height: 1.6;
+            color: var(--fg-subtle);
+            line-height: 1.65;
             max-width: 320px;
             margin: 0 auto;
+            opacity: 0;
+            animation: fadeSlideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) 500ms forwards;
         }
         
         .note strong {
-            color: #86efac;
+            color: var(--fg-muted);
             font-weight: 600;
+        }
+        
+        /* Shared animation keyframes */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
         
         @media (max-width: 480px) {
@@ -287,21 +422,12 @@
                 padding: 36px 24px;
                 border-radius: 16px;
             }
-            .logo-name {
-                font-size: 22px;
-            }
-            .logo-mark {
-                width: 48px;
-                height: 48px;
-            }
-            .logo-mark svg {
-                width: 24px;
-                height: 24px;
-            }
-            .btn {
-                padding: 14px 24px;
-                font-size: 14px;
-            }
+            .card::before { width: 56px; }
+            .logo-name { font-size: 22px; }
+            .logo-mark { width: 48px; height: 48px; }
+            .logo-mark svg { width: 24px; height: 24px; }
+            .btn { padding: 14px 24px; font-size: 14px; }
+            .tagline { font-size: 16px; }
         }
         
         @media (prefers-reduced-motion: reduce) {
@@ -309,6 +435,15 @@
                 animation-duration: 0.01ms !important;
                 transition-duration: 0.01ms !important;
             }
+            .card { opacity: 1; }
+            .logo, .tagline, .divider, .services, .contact-buttons, .note { opacity: 1; }
+        }
+        
+        /* High contrast mode adjustments */
+        @media (prefers-contrast: more) {
+            .service { border-width: 2px; }
+            .btn-call { border-width: 2px; }
+            .card::before { height: 3px; }
         }
     </style>
 </head>
@@ -317,10 +452,19 @@
         <div class="logo">
             <div class="logo-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
-                    <path d="M12 6v6l4 2"/>
-                    <path d="M8 14c0-2.21 1.79-4 4-4s4 1.79 4 4"/>
-                    <path d="M12 4v1M12 19v1M4 12H3M21 12h-1M6.34 6.34l.7.7M16.97 16.97l.7.7M6.34 17.66l.7-.7M16.97 7.03l.7-.7"/>
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2" stroke-linecap="round"/>
+                    <path d="M8 14c0-2.21 1.79-4 4-4s4 1.79 4 4" stroke-linecap="round"/>
+                    <g stroke-width="1.5" opacity="0.7">
+                        <line x1="12" y1="4" x2="12" y2="5.5"/>
+                        <line x1="12" y1="18.5" x2="12" y2="20"/>
+                        <line x1="4" y1="12" x2="5.5" y2="12"/>
+                        <line x1="18.5" y1="12" x2="20" y2="12"/>
+                        <line x1="6.34" y1="6.34" x2="7.2" y2="7.2"/>
+                        <line x1="16.8" y1="16.8" x2="17.66" y2="17.66"/>
+                        <line x1="6.34" y1="17.66" x2="7.2" y2="16.8"/>
+                        <line x1="16.8" y1="7.2" x2="17.66" y2="6.34"/>
+                    </g>
                 </svg>
             </div>
             <div class="logo-text">
@@ -331,23 +475,23 @@
         <p class="tagline">Honest, tidy outdoor work.</p>
         <div class="divider" aria-hidden="true"></div>
         <div class="services" role="list">
-            <span class="service" role="listitem">Tree felling</span>
-            <span class="service" role="listitem">Plot clearing</span>
-            <span class="service" role="listitem">Stump removal</span>
-            <span class="service" role="listitem">Fencing</span>
-            <span class="service" role="listitem">Roof cleaning</span>
-            <span class="service" role="listitem">Washing</span>
-            <span class="service" role="listitem">Painting</span>
+            <span class="service" role="listitem" tabindex="0">Tree felling</span>
+            <span class="service" role="listitem" tabindex="0">Plot clearing</span>
+            <span class="service" role="listitem" tabindex="0">Stump removal</span>
+            <span class="service" role="listitem" tabindex="0">Fencing</span>
+            <span class="service" role="listitem" tabindex="0">Roof cleaning</span>
+            <span class="service" role="listitem" tabindex="0">Washing</span>
+            <span class="service" role="listitem" tabindex="0">Painting</span>
         </div>
         <div class="contact-buttons">
             <a href="#" class="btn btn-whatsapp" aria-label="Contact via WhatsApp">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                 </svg>
                 <span>WhatsApp</span>
             </a>
             <a href="#" class="btn btn-call" aria-label="Call us">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
                 <span>Call</span>
