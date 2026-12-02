@@ -19,9 +19,545 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg-desk: oklch(0.952 0.005 110);
+        --bg-card: oklch(1 0 0);
+        --bg-inset: oklch(0.968 0.004 120);
+
+        --ink-primary: oklch(0.24 0.032 153);
+        --ink-secondary: oklch(0.42 0.018 153);
+        --ink-muted: oklch(0.55 0.012 153);
+
+        --accent: oklch(0.28 0.048 153);
+        --accent-hover: oklch(0.22 0.042 153);
+        --accent-tint: oklch(0.945 0.018 153);
+
+        --border-hairline: oklch(0.24 0.032 153 / 0.10);
+
+        --shadow-card:
+          0 1px 1px oklch(0.20 0.025 153 / 0.03),
+          0 4px 12px oklch(0.20 0.025 153 / 0.045),
+          0 20px 44px -8px oklch(0.20 0.025 153 / 0.075);
+
+        --shadow-control:
+          0 1px 2px oklch(0.20 0.025 153 / 0.07),
+          0 2px 4px oklch(0.20 0.025 153 / 0.04);
+
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg-desk);
+        color: var(--ink-primary);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-desk);
+        color: var(--ink-primary);
+        line-height: 1.55;
+      }
+
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .page {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      .business-card {
+        width: 100%;
+        max-width: 440px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-hairline);
+        border-radius: 20px;
+        box-shadow: var(--shadow-card);
+        padding: 32px 24px;
+      }
+
+      .card-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .logo-wrap {
+        width: 220px;
+        margin-top: -24px;
+        margin-bottom: -20px;
+        user-select: none;
+      }
+
+      .logo-wrap img {
+        display: block;
+        width: 100%;
+        height: auto;
+        mix-blend-mode: multiply;
+      }
+
+      .divider {
+        height: 1px;
+        background-color: var(--border-hairline);
+        margin: 24px 0;
+      }
+
+      .divider--compact {
+        margin: 20px 0;
+      }
+
+      .services {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .service-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        row-gap: 4px;
+      }
+
+      .service-item {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .service-sep {
+        margin: 0 6px;
+        color: var(--ink-muted);
+        font-size: 13px;
+        user-select: none;
+      }
+
+      .tactile-press {
+        transition:
+          transform 150ms var(--ease-out-expo),
+          background-color 180ms var(--ease-out-expo),
+          border-color 180ms var(--ease-out-expo),
+          color 180ms var(--ease-out-expo),
+          box-shadow 180ms var(--ease-out-expo);
+      }
+
+      .tactile-press:active {
+        transform: scale(0.98);
+      }
+
+      .service-btn {
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--ink-primary);
+        padding: 6px 10px;
+        min-height: 36px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .service-btn:hover {
+        background-color: var(--bg-inset);
+      }
+
+      .service-btn[aria-pressed='true'] {
+        background-color: var(--accent-tint);
+        color: var(--accent);
+      }
+
+      .service-check {
+        display: none;
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .service-btn[aria-pressed='true'] .service-check {
+        display: inline-block;
+      }
+
+      .actions {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .whatsapp-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: var(--accent);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: var(--shadow-control);
+        white-space: nowrap;
+      }
+
+      .whatsapp-btn:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .phone-btn {
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-primary);
+        padding: 6px 12px;
+        min-height: 36px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .phone-btn:hover {
+        background-color: var(--bg-inset);
+      }
+
+      .phone-copy-icon {
+        width: 14px;
+        height: 14px;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+      }
+
+      .phone-copied-badge {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        font-size: 12.5px;
+        color: var(--accent);
+      }
+
+      .phone-btn.is-copied .phone-copy-icon {
+        display: none;
+      }
+
+      .phone-btn.is-copied .phone-copied-badge {
+        display: inline-flex;
+      }
+
+      .closing-note {
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      .closing-note strong {
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      @media (min-width: 640px) {
+        .page {
+          padding: 40px 24px;
+        }
+        .business-card {
+          padding: 36px 32px;
+        }
+        .logo-wrap {
+          width: 244px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .tactile-press:active {
+          transform: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="page">
+      <article class="business-card" aria-label="Eco Earth Projects business card">
+        <header class="card-header">
+          <h1 class="sr-only">Eco Earth Projects</h1>
+          <div class="logo-wrap">
+            <img
+              src="./logo.png"
+              alt="Eco Earth Projects"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </header>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <section class="services" aria-label="Services offered">
+          <div class="service-row">
+            <span class="service-item">
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Tree felling"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Tree felling</span>
+              </button>
+            </span>
+            <span class="service-item">
+              <span class="service-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Plot clearing"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Plot clearing</span>
+              </button>
+            </span>
+            <span class="service-item">
+              <span class="service-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Stump removal"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Stump removal</span>
+              </button>
+            </span>
+          </div>
+
+          <div class="service-row">
+            <span class="service-item">
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Fencing"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Fencing</span>
+              </button>
+            </span>
+            <span class="service-item">
+              <span class="service-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Roof cleaning"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Roof cleaning</span>
+              </button>
+            </span>
+          </div>
+
+          <div class="service-row">
+            <span class="service-item">
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Washing"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Washing</span>
+              </button>
+            </span>
+            <span class="service-item">
+              <span class="service-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="service-btn tactile-press"
+                aria-pressed="false"
+                data-service="Painting"
+              >
+                <svg class="service-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Painting</span>
+              </button>
+            </span>
+          </div>
+        </section>
+
+        <div class="actions">
+          <a
+            id="whatsapp-link"
+            href="https://wa.me/27823851349?text=Hi%20Eco%20Earth%20Projects%2C%20I%27d%20like%20to%20ask%20about%20a%20free%2C%20no-obligation%20quote."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message Eco Earth Projects on WhatsApp"
+            class="whatsapp-btn tactile-press"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            id="copy-phone-btn"
+            aria-label="Copy phone number +27 82 385 1349"
+            class="phone-btn tactile-press"
+          >
+            <span>+27 82 385 1349</span>
+            <svg class="phone-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span class="phone-copied-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>Copied</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="divider divider--compact" aria-hidden="true"></div>
+
+        <p class="closing-note">
+          No pressure at all. <strong>Whenever you need something done</strong>,
+          just send a message for a free, no-obligation quote.
+        </p>
+      </article>
+    </main>
+
+    <script>
+      (function () {
+        var PHONE_DISPLAY = '+27 82 385 1349';
+        var PHONE_WA_DIGITS = '27823851349';
+        var selected = [];
+        var whatsappLink = document.getElementById('whatsapp-link');
+        var serviceButtons = document.querySelectorAll('.service-btn');
+        var copyPhoneBtn = document.getElementById('copy-phone-btn');
+        var copyTimer = null;
+
+        function updateWhatsAppHref() {
+          var text =
+            selected.length > 0
+              ? "Hi Eco Earth Projects, I'd like a free, no-obligation quote for: " +
+                selected.join(', ') +
+                '.'
+              : "Hi Eco Earth Projects, I'd like to ask about a free, no-obligation quote.";
+          whatsappLink.href =
+            'https://wa.me/' +
+            PHONE_WA_DIGITS +
+            '?text=' +
+            encodeURIComponent(text);
+        }
+
+        serviceButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var name = btn.getAttribute('data-service');
+            var idx = selected.indexOf(name);
+            if (idx === -1) {
+              selected.push(name);
+              btn.setAttribute('aria-pressed', 'true');
+            } else {
+              selected.splice(idx, 1);
+              btn.setAttribute('aria-pressed', 'false');
+            }
+            updateWhatsAppHref();
+          });
+        });
+
+        function showCopied() {
+          copyPhoneBtn.classList.add('is-copied');
+          if (copyTimer) {
+            clearTimeout(copyTimer);
+          }
+          copyTimer = setTimeout(function () {
+            copyPhoneBtn.classList.remove('is-copied');
+          }, 2000);
+        }
+
+        copyPhoneBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PHONE_DISPLAY).then(showCopied, function () {
+              fallbackCopy(PHONE_DISPLAY);
+            });
+          } else {
+            fallbackCopy(PHONE_DISPLAY);
+          }
+        });
+
+        function fallbackCopy(val) {
+          var temp = document.createElement('textarea');
+          temp.value = val;
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showCopied();
+        }
+      })();
+    </script>
   </body>
 </html>
