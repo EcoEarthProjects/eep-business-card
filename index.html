@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Earth Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d6a3f 50%, #1a4d2e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a4d2e;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .tagline {
+            font-size: 16px;
+            color: #4a7c59;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .service {
+            background: #e8f5ed;
+            color: #1a4d2e;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe5d;
+        }
+        .btn-call {
+            background: #1a4d2e;
+            color: white;
+        }
+        .btn-call:hover {
+            background: #143d24;
+        }
+        .note {
+            font-size: 14px;
+            color: #6b8e74;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">Eco Earth Projects</div>
+        <div class="tagline">Honest, tidy outdoor work.</div>
+        <div class="services">
+            <span class="service">Tree felling</span>
+            <span class="service">Plot clearing</span>
+            <span class="service">Stump removal</span>
+            <span class="service">Fencing</span>
+            <span class="service">Roof cleaning</span>
+            <span class="service">Washing</span>
+            <span class="service">Painting</span>
+        </div>
+        <div class="contact-buttons">
+            <a href="#" class="btn btn-whatsapp">WhatsApp us</a>
+            <a href="#" class="btn btn-call">Call us</a>
+        </div>
+        <p class="note">No pressure at all. Whenever you need something done, just send a message for a free, no-obligation quote.</p>
+    </div>
+</body>
+</html>
